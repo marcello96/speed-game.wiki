@@ -75,3 +75,20 @@ Rest API wykorzystywane przez strony View serwera:
 * GET /{groupId}/remove
   * usuwa rozgrywkę z danym _groupId_
   * gdy zapytanie z ciasteczkiem JSESSIONID innym niż wykorzystane przy tworzeniu rozgrywki, zwracany błąd
+
+## Braki w funkcjonalności serwera
+
+1. Niezrozumiałe błędy pokazywane są użytkownikowi `Nie ma użytkownika z ciasteczkiem = E10BE28E8F084118C5B7C02E7BF3A234`
+1. Brak powrotu do poprzednio stworzonej gry.
+1. Brak walidacji na frontendzie, np. gdy nie wypełni się żadnej gry.
+
+## Braki w kodzie controllera
+
+1. Nieużywane klasy.
+1. Nieużywane parametry w metodach klas.
+1. Słaba separacja logiki: np. `Game.java` jednocześnie przechowuje dane gry (getter + setter do wszystkich pól) i zawiera logikę.
+1. Pomieszanie w klasie kontrolera `InfunController.class` endpointów z REST Api z endpointami wykorzystywanymi przez MVC.
+1. Logika w kontrolerze powinna być przeniesiona do klasy serwisowej.
+1. Dużo niepotrzebnego zakomentowanego kodu.
+1. Błędy są w całości wypisywane do logu.
+1. Bezpośrednie logowanie do konsoli przez `System.out.println` zamiast z wykorzystaniem logera
