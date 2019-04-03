@@ -1,5 +1,35 @@
 # Aktualne działanie serwera InFUN
 
+## Schemat budowy komponentu
+```
+ExampleGame
+ |__ css
+ |__ img
+ |__ lib
+ |
+ |__ config.json
+ |__ index.html
+```
+
+```json
+{
+	"name": "task_1",
+	"config": [
+		{
+			"name": "sth",
+			"value": "default_value",
+			"required": true
+		},
+		{
+			"name": "sth_2",
+			"value": "default_value_2",
+			"required": false
+		}
+	]
+}
+```
+
+
 ## Komunikacja komponent-serwer
 
 Komunikacja odbywa się poprzez Rest API.
