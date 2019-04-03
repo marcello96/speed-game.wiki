@@ -116,7 +116,7 @@ Rest API wykorzystywane przez strony View serwera:
 1. Brak powrotu do poprzednio stworzonej gry.
 1. Brak walidacji na frontendzie, np. gdy nie wypełni się żadnej gry.
 
-## Braki w kodzie controllera
+## Braki w kodzie serwera
 
 1. Nieużywane klasy.
 1. Nieużywane parametry w metodach klas.
