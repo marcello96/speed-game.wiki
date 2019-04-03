@@ -6,6 +6,7 @@ ExampleGame
  |__ css
  |__ img
  |__ lib
+ |__ js
  |
  |__ config.json
  |__ index.html
@@ -44,7 +45,10 @@ Body:
 {
     "group": "$string",
     "nick": "$string",
-    "age": "$integer"
+    "age": "$integer",
+    "config": [
+     ...
+    ]
 }
 ```
 
