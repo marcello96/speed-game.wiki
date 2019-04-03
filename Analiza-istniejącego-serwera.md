@@ -1,3 +1,77 @@
-# Wizja zmian
+# Aktualne działanie serwera InFUN
 
-...
+## Komunikacja komponent-serwer
+
+Komunikacja odbywa się poprzez Rest API.
+
+### Przed rozpoczęciem gry
+
+GET /{game}/config
+
+```json
+Response: 200 OK
+Body:
+{
+    "group": "$string",
+    "nick": "$string",
+    "age": "$integer"
+}
+```
+
+### Po zakończeniu gry
+
+POST /{game}/end
+
+```json
+Body:
+{
+    "score": "$integer",
+    "group": "$string",
+    "nick": "$string",
+    "age": "$integer"
+}
+```
+
+```json
+Response 200 OK
+```
+
+## Strony udostępniane przez serwer
+
+* /createGame
+  * tworzenie rozgrywki grupowej
+  * ustalenie możliwych gier komponentowych w rozgrywce
+* /manage
+  * panel administracyjny rozgrywki
+  * przedstawia wykresy aktualnego stanu rozgrywki (wyniki graczy)
+  * gdy uderzamy do niego bezpośrednio wyświetlany jest błąd "Nie wybrano żadnej rozgrywki"
+  * gdy przekierowany z _/createGame_ tworzy w kontrolerze nową rozgrywkę
+* /joinGame
+  * strona umożliwiająca użytkownikowi dołączenie do rozgrywki o danym groupId
+  * po zatwierdzeniu formularza użytkownik dodawany do gry (użytkownik identyfikowany po ciasteczku JSESSIONID)
+  * gdy użytkownik już jest dołączony do jakiejś rozgrywki, zwracany błąd "Użytkownik z ciasteczkiem ${JSESSIONID} już istnieje"
+* /newTask
+  * redirect do _/task/new_
+* /task/new
+  * przydziela grę dla gracza
+  * gracz identyfikowany po sesji z ciasteczka
+  * gdy gracz nie był dołączony wcześniej do żadnej rozgrywki zwraca błąd "Nie ma użytkownika z ciasteczkiem = ${JSESSIONID}"
+  * po zakończeniu gry przez użytkownika przekierowany do _/taskResult_
+  * gdy gracz rozegrał już wszystkie gry w danej rozgrywce przekierowywany do _/end_
+* /taskResult
+  * wyświetla wyniki ostatniej gry użytkownika
+  * pobiera dane poprzez zapytanie do Rest API serwera: _GET /last/results_, identyfikacja użytkownika na podstawie ciasteczka JSESSIONID
+* /end
+  * wyświetla wynik użytkownika w rozgrywce
+
+
+Rest API wykorzystywane przez strony View serwera:
+
+* GET /last/results
+  * zwraca wynik ostatniej gry użytkownika autentykowanego na podstawie ciasteczka JSESSIONID
+* GET /{groupId}/results
+  * zwraca aktualne wyniki graczy w rozgrywce o danym _groupId_
+  * gdy zapytanie z ciasteczkiem JSESSIONID innym niż wykorzystane przy tworzeniu rozgrywki, zwracany błąd
+* GET /{groupId}/remove
+  * usuwa rozgrywkę z danym _groupId_
+  * gdy zapytanie z ciasteczkiem JSESSIONID innym niż wykorzystane przy tworzeniu rozgrywki, zwracany błąd
