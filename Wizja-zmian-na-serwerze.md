@@ -1,0 +1,26 @@
+# Wizja zmian na serwerze InFUN
+
+## Zmiany w istniejącej funkcjonalności
+
+1. Usunięcie klas udostępniających niepotrzebne z punktu widzenia serwera Speed-game funkcjonalności:
+  1. ...
+1. Poprawa obsługi błędów po stronie widoku.
+1. Refactoring kodu
+  1. Usunięcie nieużywanych klas.
+  1. Separacja kontrolera na mniejsze kontrolery: osobny do Rest API, osobny do MVC
+  1. Usunięcie zbędnych komentarzy.
+  1. Podział długich skomplikowanych metod na mniejsze - poprawa czytelności kodu.
+  1. Przeniesienie logiki z klasy kontrolera do klasy serwisowej
+  1. Przeniesienie logiki z klasy `Game.class` i `User.class` do klasy serwisowej
+  1. Poprawa logowania (wykorzystanie logera)
+
+## Nowe funkcjonalności
+
+1. Dodanie warstwy persystencji z wykorzysaniem bazy in-memory H2
+1. Dodanie podstrony z oceną gry.
+1. Dodanie strony administracyjnej z możliwością:
+  * dodawania gier
+  * aktualizowania listy dostępnych gier w aktualnej rozgrywce
+  * przeglądu logów serwera
+1. Dodanie prostej autoryzacji administratora.
+1. Opracowanie algorytmu przydzielania gier użytkownikom na podstawie ocen, czasu dodanie gier (promowanie nowych gier).
