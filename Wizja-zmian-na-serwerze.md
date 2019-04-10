@@ -24,3 +24,7 @@
     1. przeglądu logów serwera
 1. Dodanie prostej autoryzacji administratora.
 1. Opracowanie algorytmu przydzielania gier użytkownikom na podstawie ocen, czasu dodanie gier (promowanie nowych gier).
+
+## Projekt algorytmu oceny przydziału gier
+
+## 
