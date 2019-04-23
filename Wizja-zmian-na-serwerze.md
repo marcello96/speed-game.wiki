@@ -27,4 +27,7 @@
 
 ## Projekt algorytmu oceny przydziału gier
 
+`Probability = (3*5 + AmountOfRatings*AverageRating) / (3 + AmountOfRatings)`
+
+Żeby każda gra zawsze miała szansę na bycie wylosowaną oraz by pomóc nowym grą w pozyskaniu większej ilości ocen opracowaliśmy prosty algorytm. Do obliczania prawdopodobieństwa wybrania danej gry będziemy do wszystkich wystawionych grze ocen dodawać 3 maksymalne oceny.
 ## 
