@@ -2,8 +2,7 @@
 
 ## Zmiany w istniejącej funkcjonalności
 
-1. Usunięcie klas udostępniających niepotrzebne z punktu widzenia serwera Speed-game funkcjonalności:
-    1. ...
+1. Usunięcie klas udostępniających niepotrzebne z punktu widzenia serwera Speed-game funkcjonalności.
 1. Poprawa obsługi błędów po stronie widoku.
 1. Refactoring kodu
     1. Usunięcie nieużywanych klas.
@@ -16,18 +15,19 @@
 
 ## Nowe funkcjonalności
 
-1. Dodanie warstwy persystencji z wykorzysaniem bazy in-memory H2
+1. Dodanie warstwy persystencji z wykorzystaniem bazy in-memory H2
 1. Dodanie podstrony z oceną gry.
 1. Dodanie strony administracyjnej z możliwością:
     1. dodawania gier
     1. aktualizowania listy dostępnych gier w aktualnej rozgrywce
     1. przeglądu logów serwera
 1. Dodanie prostej autoryzacji administratora.
-1. Opracowanie algorytmu przydzielania gier użytkownikom na podstawie ocen, czasu dodanie gier (promowanie nowych gier).
+1. Opracowanie algorytmu przydzielania gier użytkownikom na podstawie ocen (promowanie nowych gier).
 
 ## Projekt algorytmu oceny przydziału gier
 
 `Probability = (3*5 + AmountOfRatings*AverageRating) / (3 + AmountOfRatings)`
 
 Żeby każda gra zawsze miała szansę na bycie wylosowaną oraz by pomóc nowym grą w pozyskaniu większej ilości ocen opracowaliśmy prosty algorytm. Do obliczania prawdopodobieństwa wybrania danej gry będziemy do wszystkich wystawionych grze ocen dodawać 3 maksymalne oceny.
-## 
+
+##
