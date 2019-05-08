@@ -30,4 +30,12 @@
 
 Żeby każda gra zawsze miała szansę na bycie wylosowaną oraz by pomóc nowym grą w pozyskaniu większej ilości ocen opracowaliśmy prosty algorytm. Do obliczania prawdopodobieństwa wybrania danej gry będziemy do wszystkich wystawionych grze ocen dodawać 3 maksymalne oceny.
 
-##
+## Na następne przybliżenie (15.05.19):
+
+1. Strona do konfiguracji gry:
+    1. Usunąć dodawanie pokoju, liczbę gier.
+    1. Zmiana nazw: "Stwórz grę", "Konfiguracja gry".
+    1. Button "Zatwierdź" do modyfikacji gry, "Anuluj".
+    1. Zalinkować na stronie "/manage" pozostałe podstrony do zarządzania.
+1. Strona "/joinGame"
+    1. Usunąć mechanizm autentykacji z ciasteczkami.
